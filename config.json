@@ -1,0 +1,44 @@
+{
+  "skill": {
+    "name": "html-to-markdown",
+    "version": "1.0.0",
+    "enabled": true,
+    "autoInvoke": true
+  },
+  "commands": {
+    "convert": {
+      "script": "./scripts/convert.sh",
+      "args": ["convert"],
+      "description": "转换 HTML 字符串为 Markdown"
+    },
+    "convert-file": {
+      "script": "./scripts/convert.sh",
+      "args": ["convert-file"],
+      "description": "转换 HTML 文件为 Markdown 文件"
+    },
+    "convert-url": {
+      "script": "./scripts/convert.sh",
+      "args": ["convert-url"],
+      "description": "抓取 URL 并转换为 Markdown"
+    }
+  },
+  "environment": {
+    "required": [
+      "NODE_VERSION>=18.0.0"
+    ]
+  },
+  "dependencies": {
+    "npm": [
+      "@siping/html-to-markdown-node@^1.0.1"
+    ]
+  },
+  "permissions": {
+    "filesystem": {
+      "read": ["*.html", "*.htm"],
+      "write": ["*.md"]
+    },
+    "network": {
+      "domains": ["*"]
+    }
+  }
+}
